@@ -1,0 +1,38 @@
+# @package _global_
+# SchNet QM9 experiment.
+
+defaults:
+  - _self_
+
+name: "schnet_qm9"
+
+model:
+  type: "schnet"
+  hidden_channels: 128
+  num_filters: 128
+  num_interactions: 6
+  num_gaussians: 50
+  cutoff: 10.0
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  factor: 0.5
+  patience: 10
+
+data:
+  dataset_type: "qm9"
+  qm9_root: "${oc.env:HYDRICITY_QM9_ROOT,data/qm9}"
+  target: "mu"
+  batch_size: 32
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  normalize_targets: true
+
+trainer:
+  max_epochs: 50
+  accelerator: "auto"
+  devices: 1

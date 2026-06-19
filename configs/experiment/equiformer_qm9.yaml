@@ -1,0 +1,43 @@
+# @package _global_
+# Equiformer QM9 experiment.
+
+defaults:
+  - _self_
+
+name: "equiformer_qm9"
+
+model:
+  type: "equiformer"
+  irreps_in: "5x0e"
+  irreps_out: "16x0e + 8x1e + 4x2e"
+  irreps_node_attr: "5x0e"
+  max_radius: 5.0
+  number_of_basis: 128
+  radial_layers: 1
+  radial_neurons: 64
+  num_neighbors: 40.0
+  num_nodes: 100.0
+  equiformer_num_layers: 3
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  factor: 0.5
+  patience: 10
+
+data:
+  dataset_type: "qm9"
+  qm9_root: "${oc.env:HYDRICITY_QM9_ROOT,data/qm9}"
+  target: "mu"
+  batch_size: 32
+  train_split: 0.8
+  val_split: 0.1
+  test_split: 0.1
+  normalize_targets: true
+
+trainer:
+  max_epochs: 50
+  accelerator: "auto"
+  devices: 1

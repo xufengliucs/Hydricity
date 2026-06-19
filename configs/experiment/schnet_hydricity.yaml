@@ -1,0 +1,34 @@
+# @package _global_
+# SchNet hydricity experiment.
+
+defaults:
+  - _self_
+
+name: "schnet_hydricity"
+
+model:
+  type: "schnet"
+  hidden_channels: 128
+  num_filters: 128
+  num_interactions: 6
+  num_gaussians: 50
+  cutoff: 10.0
+
+optimizer:
+  lr: 1e-3
+  weight_decay: 1e-4
+
+scheduler:
+  factor: 0.5
+  patience: 10
+
+data:
+  data_paths:
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_toluene_with_geometry.pkl.gz"
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_benzene_with_geometry.pkl.gz"
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_methyl_with_geometry.pkl.gz"
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_methyl2_with_geometry.pkl.gz"
+  batch_size: 32
+
+trainer:
+  max_epochs: 100

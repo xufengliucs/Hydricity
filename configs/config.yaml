@@ -1,0 +1,5 @@
+# Root Hydra config for Hydricity.
+# Default experiment is SchNet QM9; this allows overrides like experiment=equiformer_qm9.
+
+defaults:
+  - experiment: schnet_hydricity

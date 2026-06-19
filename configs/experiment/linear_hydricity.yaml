@@ -1,0 +1,26 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+name: "linear_hydricity"
+
+model:
+  type: "linear_regression"
+  target_column: "hydricity"
+  feature_columns:
+    - "cpcmx_delta_e"
+
+data:
+  target_method: "wB97MV"
+  feature_methods:
+    - "CPCMX"
+  data_paths:
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_benzene_with_geometry.pkl.gz"
+
+optimizer: {}
+scheduler: {}
+
+trainer:
+  test_size: 0.2
+  seed: 42

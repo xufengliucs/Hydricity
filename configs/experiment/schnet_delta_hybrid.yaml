@@ -1,0 +1,14 @@
+# @package _global_
+
+defaults:
+  - schnet_delta_hydricity
+  - _self_
+
+name: "schnet_delta_hybrid"
+
+data:
+  split_strategy: "size"
+  size_threshold: 30
+  mix_ratio: 0.03
+  primary_dataset: "toluene"
+  primary_fraction: 0.6

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environments
+.env
+.venv/
+venv/
+
+# Runtime outputs
+logs/
+outputs/
+experiments/
+lightning_logs/
+wandb/
+*.log
+
+# Training artifacts
+checkpoints/
+*.ckpt
+
+# Local packaged data
+data/
+/*.pkl.gz
+
+# Editor and system files
+.DS_Store
+.vscode/
+.idea/

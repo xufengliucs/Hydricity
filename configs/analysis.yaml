@@ -1,0 +1,12 @@
+# @package _global_
+
+data_paths:
+  - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_toluene_with_geometry.pkl.gz"
+  - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_benzene_with_geometry.pkl.gz"
+  - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_methyl_with_geometry.pkl.gz"
+  - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_methyl2_with_geometry.pkl.gz"
+
+target_method: "wB97MV"
+base_method: "CPCMX"
+methods: ["Freq", "CPCMX", "wB97MV"]
+output_dir: "analysis_output"

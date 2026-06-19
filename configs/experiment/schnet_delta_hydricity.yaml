@@ -1,0 +1,50 @@
+# @package _global_
+
+defaults:
+  - _self_
+
+name: "schnet_delta_hydricity"
+
+model:
+  type: "schnet_local"
+  hidden_channels: 128
+  num_filters: 128
+  num_interactions: 6
+  num_gaussians: 50
+  cutoff: 5.0
+  dropout: 0.1
+
+optimizer:
+  lr: 5e-4
+  weight_decay: 1e-6
+
+scheduler:
+  factor: 0.5
+  patience: 10
+  min_lr: 1e-6
+
+data:
+  dataset_type: "hydricity"
+  task_type: "delta_hydricity"
+  loss_target: "hydricity"
+  target_method: "wB97MV"
+  base_method: "CPCMX"
+  normalize_targets: true
+  center_on_first_atom: true
+  data_paths:
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_toluene_with_geometry.pkl.gz"
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_benzene_with_geometry.pkl.gz"
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_methyl_with_geometry.pkl.gz"
+    - "${oc.env:HYDRICITY_DATA_ROOT,data/processed}/all_dicts_methyl2_with_geometry.pkl.gz"
+  train_split: 0.8
+  val_split: 0.1
+  batch_size: 64
+  num_workers: 4
+  seed: 42
+
+trainer:
+  max_epochs: 200
+  accelerator: "auto"
+  devices: 1
+  logger: "none"
+  log_every_n_steps: 10
